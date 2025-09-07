@@ -1,21 +1,22 @@
-*{
+* {
     margin: 0;
     padding: 0;
 }
 
-body{
-    font-family: 'poppins',sans-serif;
+body {
+    font-family: 'poppins', sans-serif;
 }
 
-.navbar{
+.navbar {
     background-color: #f85b60;
     padding: 10px;
 }
-.container{
+
+.container {
     padding: 10px;
 }
 
-.book-container{
+.book-container {
     padding: 15px;
     width: 25%;
     background-color: black;
@@ -25,61 +26,59 @@ body{
     display: inline-block;
     vertical-align: top;
 }
-.book-container h2{
+
+.book-container h2 {
     color: #f85b60;
 }
-.book-container button{
+
+.book-container button {
     background-color: #f85b60;
     color: black;
     border-radius: 10px;
-    padding-top:10px ;
-    padding-bottom: 8px;
-    padding-left: 10px;
-    padding-right: 10px;
+    padding: 10px;
     border: none;
-
 }
-.add-button{
+
+.add-button {
     background-color: #f85b60;
-    padding-top: 20px;
-    padding-bottom: 20px;
-    padding-left: 30px;
-    padding-right: 30px;
+    padding: 20px 30px;
     border-radius: 100%;
     border: none;
     font-size: 40px;
     position: fixed;
     bottom: 30px;
     right: 30px;
-
-
 }
-.popup-overlay{
+
+.popup-overlay {
     background-color: black;
     opacity: 0.8;
-    position: absolute;
+    position: fixed;
     width: 100%;
     height: 100%;
-    border-radius: 10px;
     top: 0;
     left: 0;
     z-index: 1;
     display: none;
 }
 
-.popup-box{
+.popup-box {
     background-color: #f85b60;
     width: 40%;
+    max-width: 500px;
     padding: 40px;
     border-radius: 10px;
-    position: absolute;
-    top: 20%;
-    left: 30%;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     z-index: 2;
     display: none;
+    max-height: 90vh;        /* responsive height */
+    overflow-y: auto;        /* scroll if content overflows */
 }
 
-.popup-box input{
+.popup-box input {
     background: transparent;
     border: none;
     width: 100%;
@@ -89,7 +88,7 @@ body{
     border-bottom: solid black 2px;
 }
 
-.popup-box textarea{
+.popup-box textarea {
     background: transparent;
     width: 100%;
     margin: 5px;
@@ -98,24 +97,84 @@ body{
     border: solid black 2px;
 }
 
-.popup-box input::placeholder{
+.popup-box input::placeholder {
     color: rgba(250, 235, 215, 0.719);
 }
-.popup-box textarea::placeholder{
+
+.popup-box textarea::placeholder {
     color: rgba(250, 235, 215, 0.651);
 }
 
-.popup-box button{
+.popup-box button {
     background-color: black;
     border-radius: 5px;
     color: aliceblue;
-    padding: 5px ;
-    border: white 1px;
-
+    padding: 5px;
+    border: none;
+    margin-top: 10px;
 }
-.popup-box input:focus{
+
+.popup-box input:focus,
+.popup-box textarea:focus {
     outline: none;
-    .popup-box textarea:focus{
-        outline: none;
+}
+
+/* ----------------- Responsive Media Queries ----------------- */
+
+/* Large screens (Desktops & big laptops) */
+@media (min-width: 1200px) {
+    .book-container {
+        width: 22%;
+    }
+    .popup-box {
+        width: 35%;
+    }
+}
+
+/* Medium screens (Normal laptops & tablets landscape) */
+@media (max-width: 1199px) and (min-width: 768px) {
+    .book-container {
+        width: 40%;
+        margin: 20px auto;
+    }
+    .popup-box {
+        width: 60%;
+        padding: 30px;
+    }
+}
+
+/* Small screens (Tablets portrait & big phones) */
+@media (max-width: 767px) and (min-width: 481px) {
+    .book-container {
+        width: 80%;
+        margin: 15px auto;
+        display: block;
+    }
+    .popup-box {
+        width: 80%;
+        padding: 20px;
+    }
+    .add-button {
+        font-size: 30px;
+        padding: 15px 20px;
+    }
+}
+
+/* Extra small screens (Mobiles) */
+@media (max-width: 480px) {
+    .book-container {
+        width: 95%;
+        margin: 10px auto;
+        display: block;
+    }
+    .popup-box {
+        width: 90%;
+        padding: 15px;
+    }
+    .add-button {
+        font-size: 25px;
+        padding: 12px 16px;
+        bottom: 20px;
+        right: 20px;
     }
 }
